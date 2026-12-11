@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thailand Macroeconomic &amp; International Finance Monitor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Thailand Macroeconomic &amp; International Finance Monitor</h1>
+    <p class="rq">How is Thailand's economy performing, and how do domestic economic conditions and global financial
+      developments affect its growth, competitiveness, and financial stability?</p>
+    <div class="refresh-strip" id="refreshStrip"></div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="Date range and export">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Preset periods" id="presets">
+      <button data-p="1">1Y</button><button data-p="3">3Y</button><button data-p="5">5Y</button><button data-p="full">Full</button>
+    </div>
+    <label>From <input type="date" id="dFrom"></label>
+    <label>To <input type="date" id="dTo"></label>
+    <button class="btn" id="applyRange">Apply</button>
+    <span class="spacer"></span>
+    <button class="btn" id="exportAll" title="Download all indicators in the selected period as one CSV">Export all (CSV)</button>
+    <button class="btn" id="themeBtn" title="Toggle light / dark">Theme</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="alerts"></div>
+
+  <h2 class="section"><span class="tag">00</span> Executive overview</h2>
+  <div class="kpis" id="kpis"></div>
+
+  <h2 class="section"><span class="tag">&#9670;</span> Economic outlook summary (rule-based)</h2>
+  <div class="outlook" id="outlook"></div>
+
+  <h2 class="section"><span class="tag">A</span> Domestic economic performance</h2>
+  <div class="grid2"><div id="p-gdp"></div><div id="p-mpi"></div></div>
+
+  <h2 class="section"><span class="tag">B</span> Inflation and monetary policy</h2>
+  <div class="grid2"><div id="p-cpi"></div><div id="p-rates"></div></div>
+
+  <h2 class="section"><span class="tag">C</span> International finance and competitiveness</h2>
+  <div class="grid2"><div id="p-fx"></div><div id="p-reer"></div></div>
+
+  <h2 class="section"><span class="tag">D</span> External balance and financial conditions</h2>
+  <div class="grid2"><div id="p-ca"></div><div id="p-yield10"></div></div>
+
+  <h2 class="section"><span class="tag">S</span> Data source status</h2>
+  <div class="tbl-wrap"><table id="statusTbl"></table></div>
+
+  <h2 class="section"><span class="tag">H</span> Refresh history</h2>
+  <div class="tbl-wrap"><table id="historyTbl"></table></div>
+
+  <footer>
+    <p><b>Refresh mechanism:</b> data are updated only when a refresh is explicitly run
+      (<code>python dashboard.py refresh</code>, normally triggered by asking Claude Code to "Refresh my Thailand economic dashboard").
+      There is no background scheduler; the dashboard does not update itself.</p>
+    <p>All values are retrieved from the official sources named on each chart. No values are simulated or estimated;
+      missing observations are left blank. Monthly and quarterly observations are dated to the first day of the period.</p>
+    <p id="genStamp"></p>
+  </footer>
+</main>
+
+<script src="vendor/plotly-2.35.2.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

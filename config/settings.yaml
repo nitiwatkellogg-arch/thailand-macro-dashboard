@@ -1,0 +1,29 @@
+# Global settings for the Thailand Macro dashboard pipeline.
+# Change parameters here, not in source code.
+
+default_sample_start: "2015-01-01"   # default chart window start (user can change in the UI)
+fetch_start: "2013-01-01"            # earlier than sample start so YoY / carry-forward work at 2015-01
+timezone_label: "ICT (UTC+07:00, Asia/Bangkok)"
+timezone_offset_hours: 7
+
+http:
+  timeout_seconds: 90
+  retries: 2
+  user_agent: "thailand-macro-dashboard/1.0 (academic research; local refresh)"
+
+# Tolerance used when deciding whether a historical observation was revised
+revision_tolerance: 1.0e-6
+
+# Number of refresh snapshots to keep (oldest pruned). 0 = keep all.
+max_snapshots: 50
+
+server:
+  host: "127.0.0.1"
+  port: 8765
+
+# Thresholds used by the rule-based outlook (in the indicator's own units)
+outlook:
+  flat_band_pp: 0.05          # changes smaller than this (pp) are "broadly unchanged"
+  flat_band_fx_pct: 0.25      # % change in THB/USD treated as broadly unchanged
+  flat_band_index_pct: 0.25   # % change in REER treated as broadly unchanged
+  bot_inflation_target: [1.0, 3.0]

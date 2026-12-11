@@ -1,0 +1,175 @@
+# Indicator registry. Every source identifier, unit, base year, validation range
+# and interpretation text lives here. The pipeline and the dashboard both read it.
+#
+# fetcher: name of the builder function in pipeline/indicators.py
+# primary_value: the column shown on the KPI card
+# validation: plausible range for primary_value; values outside -> refresh rejected
+
+indicators:
+
+  - id: gdp
+    section: A
+    name: Real GDP growth
+    unit: "% YoY"
+    frequency: Quarterly
+    fetcher: build_gdp
+    primary_value: gdp_yoy
+    decimals: 1
+    change_basis: "previous quarter's YoY rate (pp)"
+    source_org: "NESDC"
+    original_source: "Office of the National Economic and Social Development Council (NESDC), Quarterly GDP (QGDP) statistical tables"
+    source_url: "https://www.nesdc.go.th/en/info/quarterly-gross-domestic-product-qgdp-en/"
+    data_url: "https://www.nesdc.go.th/en/info/national-accounts/feed/"
+    feed_item_pattern: "All tables QGDP"
+    series_id: "NESDC QGDP all-tables workbook, sheet 'Table 2', column 'Gross domestic product (CVM)' (millions of baht, original series)"
+    published_yoy_sheet: "Table 2.1"
+    base_year: "Chain volume measures, reference year 2002 (NESDC)"
+    seasonal_adjustment: "Original (not seasonally adjusted); YoY comparison removes seasonality"
+    transformation: "YoY growth = (real GDP_t / real GDP_t-4 - 1) x 100, computed from NESDC chain-volume levels; checked against NESDC's own published YoY table (Table 2.1)."
+    interpretation: "Positive values mean the economy produced more in real terms than in the same quarter a year earlier. Acceleration means the YoY rate rose versus the previous quarter."
+    retrieval_note: "The latest workbook is located automatically through NESDC's National Accounts RSS feed (item 'All tables QGDP<q>-<year> (Download Excel File)') and its Excel download link. The resolved URL is cached so a later refresh still works if the item drops out of the feed."
+    rejected_alternative: "IMF SDMX QNEA THA.B1GQ.Q.NSA.XDC.Q was tested and rejected: its levels (e.g. 2026-Q3 = 3,135.7 bn THB) and implied YoY rates (2025-Q1 = 5.55%) do not match NESDC (2,790.7 bn; 3.1%)."
+    validation: {min: -25, max: 25}
+
+  - id: mpi
+    section: A
+    name: Manufacturing Production Index (MPI)
+    unit: "Index (2021=100) / % YoY"
+    frequency: Monthly
+    fetcher: build_mpi
+    primary_value: mpi_yoy
+    decimals: 1
+    change_basis: "previous month's YoY rate (pp)"
+    source_org: "Office of Industrial Economics (OIE)"
+    original_source: "Office of Industrial Economics, Ministry of Industry"
+    source_url: "https://www.oie.go.th/view/1/mpi/TH-TH"
+    data_url: "https://www.oie.go.th/assets/portals/1/fileups/2/files/Industrial%20index/indexes/month/Prodidx1.xlsx"
+    archive_urls:
+      base2016: "https://www.oie.go.th/assets/portals/1/fileups/2/files/Industrial%20index/indexes/index2559_2566.zip"
+      base2011: "https://www.oie.go.th/assets/portals/1/fileups/2/files/Industrial%20index/indexes/index2554_2561.zip"
+    series_id: "OIE Prodidx1.xlsx, sheet 'รายเดือน', row 'ดัชนีรวมยังไม่ได้ปรับฤดูกาล' (total index, NSA)"
+    base_year: "Current series: chain-linked, reference year 2021 (B.E. 2564) = 100, from Jan 2021. Earlier history: OIE base 2016 = 100 and base 2011 = 100 series (shown as separate traces, not spliced)."
+    seasonal_adjustment: "Not seasonally adjusted"
+    transformation: "YoY = (MPI_t / MPI_t-12 - 1) x 100, always computed within a single base-year series (2011 base for 2015, 2016 base for 2016-2021, 2021 base from 2022)."
+    interpretation: "Positive YoY means manufacturing output was higher than a year earlier (expansion); negative means contraction. Index levels from different base years are not directly comparable."
+    validation: {min: -60, max: 60}
+
+  - id: cpi
+    section: B
+    name: Headline CPI inflation
+    unit: "% YoY"
+    frequency: Monthly
+    fetcher: build_cpi
+    primary_value: cpi_yoy
+    decimals: 2
+    change_basis: "previous month's inflation rate (pp)"
+    source_org: "Ministry of Commerce / TPSO (via IMF SDMX, CPI dataflow)"
+    original_source: "Trade Policy and Strategy Office (TPSO), Ministry of Commerce"
+    source_url: "https://index.tpso.go.th/cpi"
+    data_url: "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/CPI/+/THA.CPI._T.IX.M"
+    series_id: "IMF.STA:CPI THA.CPI._T.IX.M (headline CPI, all items, index)"
+    base_year: "2023 = 100 (MOC current base; IMF metadata REFERENCE_PERIOD = 2023A)"
+    seasonal_adjustment: "Not seasonally adjusted"
+    transformation: "Inflation = (CPI_t / CPI_t-12 - 1) x 100, computed from the index."
+    interpretation: "Headline inflation measures the change in consumer prices over 12 months. BOT's inflation target range is 1-3%. Below 0% means deflation."
+    substitution_note: "TPSO's website serves data through an internal CSRF-protected API (not used). Its public Excel file (Th_CPI_COICOP2018.xlsx) starts in 2023 and was last updated June 2026, so it is used only for verification. IMF's CPI series (reported by MOC) is used for retrieval; it typically lags MOC's own release by about two months."
+    validation: {min: -10, max: 20}
+
+  - id: rates
+    section: B
+    name: Thailand-US interest rate differential
+    unit: "% p.a. (rates) / percentage points (differential)"
+    frequency: Daily (carried forward between policy decisions)
+    fetcher: build_rates
+    primary_value: differential
+    decimals: 3
+    change_basis: "differential at the previous change in either policy rate (pp)"
+    source_org: "BIS (Bank of Thailand policy rate) and Federal Reserve (via FRED)"
+    original_source: "Bank of Thailand; Board of Governors of the Federal Reserve System"
+    source_url: "https://www.bot.or.th/en/our-roles/monetary-policy/mpc-publication/policy-interest-rate.html"
+    source_url_2: "https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+    data_url: "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.TH?format=csv"
+    data_url_2: "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU (and DFEDTARL)"
+    series_id: "BIS WS_CBPOL D.TH (BOT 1-day repurchase rate); FRED DFEDTARU / DFEDTARL (FOMC target range upper/lower)"
+    base_year: null
+    transformation: "US rate = midpoint of FOMC target range = (upper + lower) / 2. Differential = Thai policy rate - US midpoint. Both rates carried forward daily to the next policy change."
+    interpretation: "Positive differential: Thai policy rate above the US rate; negative: below. A more negative differential reduces the carry incentive to hold THB assets and can add depreciation pressure, but capital flows and the exchange rate also depend on risk sentiment, growth, the current account and expectations - the differential alone does not determine the baht."
+    validation: {min: -10, max: 10}
+
+  - id: fx
+    section: C
+    name: Nominal exchange rate (THB/USD)
+    unit: "THB per 1 USD"
+    frequency: Daily (business days)
+    fetcher: build_fx
+    primary_value: thb_per_usd
+    decimals: 3
+    change_basis: "previous business day"
+    source_org: "Bank of Thailand (via BIS WS_XRU)"
+    original_source: "Bank of Thailand (reference rate) reported to the BIS"
+    source_url: "https://www.bot.or.th/en/statistics/exchange-rate.html"
+    data_url: "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.TH.THB.A?format=csv"
+    series_id: "BIS WS_XRU D.TH.THB.A (Thai baht per US dollar, daily)"
+    base_year: null
+    quotation: "THB/USD = Thai baht per one US dollar. Increase = baht DEPRECIATION; decrease = baht APPRECIATION."
+    transformation: "None (level)."
+    interpretation: "A rising line means it costs more baht to buy one dollar (baht depreciation); a falling line means baht appreciation."
+    validation: {min: 20, max: 50}
+
+  - id: reer
+    section: C
+    name: Real Effective Exchange Rate (REER)
+    unit: "Index (2020=100)"
+    frequency: Monthly
+    fetcher: build_reer
+    primary_value: reer
+    decimals: 2
+    change_basis: "previous month (%)"
+    source_org: "Bank for International Settlements (BIS)"
+    original_source: "Bank for International Settlements, effective exchange rate statistics"
+    source_url: "https://data.bis.org/topics/EER"
+    data_url: "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.TH?format=csv"
+    series_id: "BIS WS_EER M.R.B.TH (real, broad basket of 64 economies, monthly average)"
+    base_year: "2020 = 100 (BIS official base)"
+    transformation: "None (official index level retained)."
+    interpretation: "REER measures the baht's inflation-adjusted value against a trade-weighted basket of partners. A rise = real appreciation (potentially weaker price competitiveness); a fall = real depreciation (potentially stronger competitiveness). A value above 100 only means stronger than the 2020 average - it is NOT by itself evidence of overvaluation."
+    validation: {min: 50, max: 150}
+
+  - id: ca
+    section: D
+    name: Current account balance
+    unit: "USD billion"
+    frequency: Monthly
+    fetcher: build_ca
+    primary_value: ca_usd_bn
+    decimals: 2
+    change_basis: "previous month (USD bn)"
+    source_org: "Bank of Thailand"
+    original_source: "Bank of Thailand, Balance of Payments statistics (BPM6)"
+    source_url: "https://app.bot.or.th/BTWS_STAT/statistics/BOTWEBSTAT.aspx?reportID=646&language=ENG"
+    data_url: "https://app.bot.or.th/BTWS_STAT/statistics/DownloadFile.aspx?file=EC_XT_047_S3_ENG_ALL.XLSX"
+    series_id: "BOT EC_XT_047_S3 'Balance of Payments (Summary) (US$)', row 'Current account balance'"
+    base_year: null
+    transformation: "Converted from USD million to USD billion (/1,000). Recent months flagged 'p' (preliminary) by BOT."
+    interpretation: "Positive = surplus (Thailand earns more from trade, services, income and transfers than it pays abroad); negative = deficit. A persistent surplus supports the baht's external fundamentals; tourism receipts and oil prices are major swing factors for Thailand. Monthly figures are volatile - look at the 12-month sum."
+    validation: {min: -20, max: 20}
+
+  - id: yield10
+    section: D
+    name: 10-year government bond yield
+    unit: "% p.a."
+    frequency: Monthly
+    fetcher: build_yield10
+    primary_value: yield_10y
+    decimals: 2
+    change_basis: "previous month (pp)"
+    source_org: "Bank of Thailand (via IMF SDMX, MFS_IR dataflow)"
+    original_source: "Bank of Thailand, 'T-Bill & Government Bond Yield - 10 years' (FM_RT_001)"
+    source_url: "https://app.bot.or.th/BTWS_STAT/statistics/DownloadFile.aspx?file=FM_RT_001_S3_ENG_ALL.XLSX"
+    data_url: "https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/MFS_IR/+/THA.S13BOND_RT_PT_A_PT.M"
+    series_id: "IMF.STA:MFS_IR THA.S13BOND_RT_PT_A_PT.M (government bond yield, Thailand)"
+    base_year: null
+    transformation: "None. Monthly values; verified identical to BOT's published 10-year government bond yield (FM_RT_001)."
+    interpretation: "The 10-year yield is the benchmark long-term financing cost for the government and a reference for corporate borrowing. It reflects expected future policy rates, inflation expectations, term premia and global bond-market conditions (notably US Treasury yields)."
+    substitution_note: "Daily ThaiBMA data: the ThaiBMA website's data endpoint returns HTTP 403 to automated clients (not circumvented). BOT daily yields require a registered BOT API key (gateway.api.bot.or.th returns 401 without one). BOT's keyless monthly Excel (FM_RT_001_S3) stops at Feb 2026. The IMF MFS_IR series is BOT-reported, identical to BOT's 10-year figures where they overlap, and current to a later month; it is used as one consistent monthly series for the whole sample."
+    validation: {min: 0, max: 10}

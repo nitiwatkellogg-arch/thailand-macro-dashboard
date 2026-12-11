@@ -11,8 +11,8 @@
     {
       "topic": "Manufacturing activity",
       "status": "expanding year over year",
-      "statement": "MPI was +2.0% YoY in Sep 2026; 3-month average +3.4% YoY.",
-      "comparison": "Sep 2026 vs Sep 2025",
+      "statement": "MPI was +0.4% YoY in Oct 2026; 3-month average +2.1% YoY.",
+      "comparison": "Oct 2026 vs Oct 2025",
       "rule": "expanding if MPI YoY growth > 0; contracting if < 0",
       "type": "observed"
     },
@@ -27,24 +27,24 @@
     {
       "topic": "Monetary policy (BOT)",
       "status": "easing",
-      "statement": "BOT policy rate 1.00% on 19 Nov 2026 vs 1.50% a year earlier (-50 bp). Last change: -25 bp effective 25 Feb 2026. US target midpoint 3.875% vs 3.875% (+0 bp).",
-      "comparison": "19 Nov 2026 vs 19 Nov 2025",
+      "statement": "BOT policy rate 1.00% on 03 Dec 2026 vs 1.50% a year earlier (-50 bp). Last change: -25 bp effective 25 Feb 2026. US target midpoint 3.875% vs 3.875% (+0 bp).",
+      "comparison": "03 Dec 2026 vs 03 Dec 2025",
       "rule": "easing if the policy rate is lower than 12 months earlier; tightening if higher",
       "type": "observed"
     },
     {
       "topic": "Interest rate differential",
       "status": "widening",
-      "statement": "Thailand-US differential -2.875 pp on 19 Nov 2026 (3 months earlier -2.625 pp; 12 months earlier -2.375 pp). Thai policy rate is BELOW the US rate.",
-      "comparison": "19 Nov 2026 vs 19 Nov 2025 (absolute size of the gap)",
+      "statement": "Thailand-US differential -2.875 pp on 03 Dec 2026 (3 months earlier -2.625 pp; 12 months earlier -2.375 pp). Thai policy rate is BELOW the US rate.",
+      "comparison": "03 Dec 2026 vs 03 Dec 2025 (absolute size of the gap)",
       "rule": "widening if the absolute gap is larger than 12 months earlier; narrowing if smaller",
       "type": "observed"
     },
     {
       "topic": "Thai baht (vs USD)",
       "status": "depreciating over 12 months; depreciating over 1 month",
-      "statement": "THB/USD 33.930 on 24 Nov 2026: +0.55% vs 23 Oct 2026 (33.745); +4.71% vs 24 Nov 2025 (32.402). Higher THB/USD = baht depreciation.",
-      "comparison": "24 Nov 2026 vs 23 Oct 2026 and 24 Nov 2025",
+      "statement": "THB/USD 33.860 on 08 Dec 2026: +0.92% vs 06 Nov 2026 (33.550); +6.31% vs 08 Dec 2025 (31.850). Higher THB/USD = baht depreciation.",
+      "comparison": "08 Dec 2026 vs 06 Nov 2026 and 08 Dec 2025",
       "rule": "depreciating if THB per USD rose by more than 0.25%; appreciating if it fell by more than 0.25%",
       "type": "observed"
     },
@@ -58,17 +58,17 @@
     },
     {
       "topic": "External balance",
-      "status": "monthly deficit; 12-month surplus",
-      "statement": "Current account -1.63 USD bn in Sep 2026. 12-month sum to Sep 2026: +1.8 USD bn (previous 12 months: +31.7 USD bn).",
-      "comparison": "Sep 2026; 12 months to Sep 2026 vs prior 12 months",
+      "status": "monthly deficit; 12-month deficit",
+      "statement": "Current account -7.23 USD bn in Oct 2026. 12-month sum to Oct 2026: -4.6 USD bn (previous 12 months: +28.8 USD bn).",
+      "comparison": "Oct 2026; 12 months to Oct 2026 vs prior 12 months",
       "rule": "surplus if balance > 0, deficit if < 0 (monthly and rolling 12-month sum)",
       "type": "observed"
     },
     {
       "topic": "Financial conditions (10Y yield)",
-      "status": "falling",
-      "statement": "10-year government bond yield 2.11% in Aug 2026 vs 2.28% in May 2026 (-17 bp) and 1.39% in Aug 2025 (+72 bp).",
-      "comparison": "Aug 2026 vs May 2026 (3 months)",
+      "status": "rising",
+      "statement": "10-year government bond yield 2.32% in Oct 2026 vs 2.04% in Jul 2026 (+28 bp) and 1.58% in Oct 2025 (+74 bp).",
+      "comparison": "Oct 2026 vs Jul 2026 (3 months)",
       "rule": "rising/falling if the yield changed by more than 0.05 pp over 3 months",
       "type": "observed"
     }
@@ -76,7 +76,7 @@
   "overall": [
     {
       "type": "observed",
-      "text": "Growth: real GDP expanded 2.9% YoY in 2026-Q3 and was accelerating. Manufacturing output was expanding (+2.0% YoY in Sep 2026)."
+      "text": "Growth: real GDP expanded 2.9% YoY in 2026-Q3 and was accelerating. Manufacturing output was expanding (+0.4% YoY in Oct 2026)."
     },
     {
       "type": "observed",
@@ -84,7 +84,7 @@
     },
     {
       "type": "observed",
-      "text": "International finance: the Thailand-US policy differential is -2.88 pp (widening versus -2.38 pp a year earlier) while the baht was depreciating against the USD over 12 months (+4.71% in THB per USD)."
+      "text": "International finance: the Thailand-US policy differential is -2.88 pp (widening versus -2.38 pp a year earlier) while the baht was depreciating against the USD over 12 months (+6.31% in THB per USD)."
     },
     {
       "type": "interpretation",
@@ -96,11 +96,11 @@
     },
     {
       "type": "observed",
-      "text": "External position: the 12-month current-account balance was a surplus of +1.8 USD bn (prior 12 months +31.7 USD bn)."
+      "text": "External position: the 12-month current-account balance was a deficit of -4.6 USD bn (prior 12 months +28.8 USD bn)."
     },
     {
       "type": "observed",
-      "text": "Financial conditions: the 10-year yield was falling over three months (-17 bp; +72 bp over 12 months)."
+      "text": "Financial conditions: the 10-year yield was rising over three months (+28 bp; +74 bp over 12 months)."
     },
     {
       "type": "interpretation",
